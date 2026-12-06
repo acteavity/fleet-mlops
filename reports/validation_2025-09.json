@@ -1,0 +1,7 @@
+{
+  "month": "2025-09",
+  "status": "FAILED",
+  "problems": [
+    "12.8% of telemetry dates are outside 2025-09 (date format change?)"
+  ]
+}
