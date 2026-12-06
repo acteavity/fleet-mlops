@@ -29,7 +29,7 @@ REGISTERED_MODEL = "fleet-unplanned-repair"
 CHAMPION_ALIAS = "champion"
 
 # ---------- the prediction target ----------
-HORIZON_DAYS = 14          # unplanned repair 1..14 days AFTER the row date
+HORIZON_DAYS = 15          # unplanned repair 1..14 days AFTER the row date
 RANDOM_STATE = 42
 
 # ---------- schema ----------
