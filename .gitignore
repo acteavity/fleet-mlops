@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_work/
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Course data is NOT committed (see README "Get the data")
+data/
+
+# MLflow local store (rebuilt by `python pipeline.py run-all`)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Logs
+logs/
+
+# OS / editor
+.DS_Store
+.vscode/
