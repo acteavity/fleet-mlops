@@ -1,0 +1,21 @@
+{
+  "date": "2025-07-31",
+  "vehicle_id": "V012",
+  "odometer_km": 99000.0,
+  "km_today": 85.0,
+  "engine_hours_today": 2.5,
+  "idle_min": 30,
+  "avg_speed_kmh": 35.0,
+  "harsh_brake_count": 2,
+  "harsh_accel_count": 1,
+  "max_engine_temp_c": 96.0,
+  "min_oil_pressure_kpa": 250.0,
+  "min_battery_v": 12.2,
+  "min_tire_pressure_kpa": 228.0,
+  "fuel_l_per_100km": 13.0,
+  "active_fault_codes": 1,
+  "cargo_load_pct": 40.0,
+  "ambient_temp_c": 12.0,
+  "last_service_date": "2025-03-18",
+  "last_service_odometer_km": 92662.5
+}
