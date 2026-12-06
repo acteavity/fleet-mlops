@@ -1,0 +1,220 @@
+{
+  "month": "2025-12",
+  "data_version": "v007",
+  "champion_version_before": "1",
+  "validation": {
+    "month": "2025-12",
+    "status": "PASSED",
+    "ingest_notes": [
+      "dropped personal data columns ['driver_name', 'driver_id']"
+    ],
+    "schema": {
+      "extra_telemetry_columns": []
+    },
+    "cleaning_telemetry": {
+      "rows_in": 4405,
+      "exact_duplicates": 34,
+      "sentinels_to_missing": 52,
+      "out_of_range_to_missing": 19,
+      "dropped_bad_key": 0,
+      "duplicate_keys": 0,
+      "rows_out": 4371,
+      "resent_rows_dropped": 0
+    },
+    "cleaning_repairs": {
+      "rows_in": 160,
+      "exact_duplicates": 0,
+      "duplicate_repair_ids": 0,
+      "dropped_bad_key": 0,
+      "rows_out": 160
+    },
+    "checks": {
+      "rows": 4371,
+      "duplicate_share": 0.0077,
+      "missing_share": {
+        "max_engine_temp_c": 0.0284,
+        "min_oil_pressure_kpa": 0.027,
+        "min_battery_v": 0.0279,
+        "min_tire_pressure_kpa": 0.0215,
+        "fuel_l_per_100km": 0.0334,
+        "km_today": 0.0025,
+        "odometer_km": 0.0
+      },
+      "medians": {
+        "max_engine_temp_c": 95.1,
+        "min_oil_pressure_kpa": 253.0,
+        "min_battery_v": 12.25,
+        "min_tire_pressure_kpa": 228.0,
+        "odometer_km": 190298.8,
+        "km_today": 123.95,
+        "fuel_l_per_100km": 13.5,
+        "ambient_temp_c": 6.5
+      },
+      "unknown_vehicle_share": 0.0,
+      "out_of_month_share": 0.0,
+      "repairs_rows": 160,
+      "unplanned_repairs": 92
+    }
+  },
+  "monitoring": {
+    "drift_status": "ACT",
+    "drift_by_feature": {
+      "max_engine_temp_c": "ACT",
+      "min_oil_pressure_kpa": "OK",
+      "min_battery_v": "OK",
+      "min_tire_pressure_kpa": "OK",
+      "fuel_l_per_100km": "OK",
+      "active_fault_codes": "OK",
+      "km_today": "WARN",
+      "harsh_brake_count": "WARN",
+      "temp_over_ambient": "ACT",
+      "fault_codes_max_7d": "OK",
+      "days_since_service": "OK",
+      "km_since_service": "OK"
+    },
+    "drifted_features": [
+      "max_engine_temp_c",
+      "km_today",
+      "harsh_brake_count",
+      "temp_over_ambient"
+    ],
+    "weekly_psi": [
+      {
+        "week": "2025-12-01",
+        "max_engine_temp_c": 0.4661,
+        "min_oil_pressure_kpa": 0.0298,
+        "min_battery_v": 0.0183,
+        "min_tire_pressure_kpa": 0.0106,
+        "fuel_l_per_100km": 0.0544,
+        "active_fault_codes": 0.0,
+        "km_today": 0.2843,
+        "harsh_brake_count": 0.1864,
+        "temp_over_ambient": 2.7925,
+        "fault_codes_max_7d": 0.0019,
+        "days_since_service": 0.059,
+        "km_since_service": 0.1185
+      },
+      {
+        "week": "2025-12-08",
+        "max_engine_temp_c": 0.4548,
+        "min_oil_pressure_kpa": 0.0469,
+        "min_battery_v": 0.0366,
+        "min_tire_pressure_kpa": 0.019,
+        "fuel_l_per_100km": 0.0831,
+        "active_fault_codes": 0.0024,
+        "km_today": 0.3325,
+        "harsh_brake_count": 0.1966,
+        "temp_over_ambient": 3.1777,
+        "fault_codes_max_7d": 0.0087,
+        "days_since_service": 0.0679,
+        "km_since_service": 0.0853
+      },
+      {
+        "week": "2025-12-15",
+        "max_engine_temp_c": 0.6188,
+        "min_oil_pressure_kpa": 0.028,
+        "min_battery_v": 0.0176,
+        "min_tire_pressure_kpa": 0.0101,
+        "fuel_l_per_100km": 0.0932,
+        "active_fault_codes": 0.0011,
+        "km_today": 0.2244,
+        "harsh_brake_count": 0.1405,
+        "temp_over_ambient": 3.6605,
+        "fault_codes_max_7d": 0.0016,
+        "days_since_service": 0.0409,
+        "km_since_service": 0.0686
+      },
+      {
+        "week": "2025-12-22",
+        "max_engine_temp_c": 0.8315,
+        "min_oil_pressure_kpa": 0.0182,
+        "min_battery_v": 0.0079,
+        "min_tire_pressure_kpa": 0.0035,
+        "fuel_l_per_100km": 0.0694,
+        "active_fault_codes": 0.0002,
+        "km_today": 0.2273,
+        "harsh_brake_count": 0.159,
+        "temp_over_ambient": 3.3627,
+        "fault_codes_max_7d": 0.0082,
+        "days_since_service": 0.0782,
+        "km_since_service": 0.04
+      },
+      {
+        "week": "2025-12-29",
+        "max_engine_temp_c": 0.8162,
+        "min_oil_pressure_kpa": 0.0113,
+        "min_battery_v": 0.0303,
+        "min_tire_pressure_kpa": 0.0205,
+        "fuel_l_per_100km": 0.0676,
+        "active_fault_codes": 0.0002,
+        "km_today": 0.2907,
+        "harsh_brake_count": 0.1848,
+        "temp_over_ambient": 3.8989,
+        "fault_codes_max_7d": 0.0077,
+        "days_since_service": 0.0661,
+        "km_since_service": 0.0306
+      }
+    ],
+    "prediction_psi": 0.1338,
+    "reference_window": [
+      "2025-04-17",
+      "2025-06-16"
+    ],
+    "eval_window": [
+      "2025-11-17",
+      "2025-12-17"
+    ],
+    "champion_on_new_labels": {
+      "auc": 0.8296032668107907,
+      "pr_auc": 0.5849050069360163,
+      "brier": 0.12410756083932034,
+      "precision_top10": 0.7093821510297483,
+      "recall_top10": 0.3550973654066438,
+      "positive_rate": 0.19940612151667428,
+      "n": 4378
+    },
+    "performance_status": "OK"
+  },
+  "challenge": {
+    "model": "logreg",
+    "challenger_train_rows": 16719,
+    "challenger_train_window": [
+      "2025-07-19",
+      "2025-11-16"
+    ],
+    "compared_rows": 4378,
+    "champion": {
+      "auc": 0.8296032668107907,
+      "pr_auc": 0.5849050069360163,
+      "brier": 0.12410756083932034,
+      "precision_top10": 0.7093821510297483,
+      "recall_top10": 0.3550973654066438,
+      "positive_rate": 0.19940612151667428,
+      "n": 4378
+    },
+    "challenger": {
+      "auc": 0.8284921066779092,
+      "pr_auc": 0.5851439670477203,
+      "brier": 0.12007364691280316,
+      "precision_top10": 0.6842105263157895,
+      "recall_top10": 0.3424971363115693,
+      "positive_rate": 0.19940612151667428,
+      "n": 4378
+    },
+    "paired_brier_diff": {
+      "mean": -0.004033913926517181,
+      "low": -0.005805465525218544,
+      "high": -0.0022623623278158174
+    },
+    "auc_diff_bootstrap": {
+      "mean": -0.001271463735132687,
+      "low": -0.007651178394185401,
+      "high": 0.0054212623239532935
+    },
+    "promote": false,
+    "reason": "AUC gain -0.0011 < 0.01"
+  },
+  "decision": "RETRAIN -> KEEP CHAMPION",
+  "reason": "AUC gain -0.0011 < 0.01",
+  "mlflow_run_id": "e9a42af87325492d9252adc1af96de86"
+}

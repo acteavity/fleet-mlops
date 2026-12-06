@@ -1,0 +1,54 @@
+{
+  "month": "2025-12",
+  "status": "PASSED",
+  "ingest_notes": [
+    "dropped personal data columns ['driver_name', 'driver_id']"
+  ],
+  "schema": {
+    "extra_telemetry_columns": []
+  },
+  "cleaning_telemetry": {
+    "rows_in": 4405,
+    "exact_duplicates": 34,
+    "sentinels_to_missing": 52,
+    "out_of_range_to_missing": 19,
+    "dropped_bad_key": 0,
+    "duplicate_keys": 0,
+    "rows_out": 4371,
+    "resent_rows_dropped": 0
+  },
+  "cleaning_repairs": {
+    "rows_in": 160,
+    "exact_duplicates": 0,
+    "duplicate_repair_ids": 0,
+    "dropped_bad_key": 0,
+    "rows_out": 160
+  },
+  "checks": {
+    "rows": 4371,
+    "duplicate_share": 0.0077,
+    "missing_share": {
+      "max_engine_temp_c": 0.0284,
+      "min_oil_pressure_kpa": 0.027,
+      "min_battery_v": 0.0279,
+      "min_tire_pressure_kpa": 0.0215,
+      "fuel_l_per_100km": 0.0334,
+      "km_today": 0.0025,
+      "odometer_km": 0.0
+    },
+    "medians": {
+      "max_engine_temp_c": 95.1,
+      "min_oil_pressure_kpa": 253.0,
+      "min_battery_v": 12.25,
+      "min_tire_pressure_kpa": 228.0,
+      "odometer_km": 190298.8,
+      "km_today": 123.95,
+      "fuel_l_per_100km": 13.5,
+      "ambient_temp_c": 6.5
+    },
+    "unknown_vehicle_share": 0.0,
+    "out_of_month_share": 0.0,
+    "repairs_rows": 160,
+    "unplanned_repairs": 92
+  }
+}
