@@ -1,0 +1,205 @@
+{
+  "month": "2025-11",
+  "data_version": "v006",
+  "champion_version_before": "1",
+  "validation": {
+    "month": "2025-11",
+    "status": "PASSED",
+    "ingest_notes": [
+      "dropped personal data columns ['driver_name', 'driver_id']"
+    ],
+    "schema": {
+      "extra_telemetry_columns": []
+    },
+    "cleaning_telemetry": {
+      "rows_in": 4060,
+      "exact_duplicates": 32,
+      "sentinels_to_missing": 46,
+      "out_of_range_to_missing": 17,
+      "dropped_bad_key": 0,
+      "duplicate_keys": 0,
+      "rows_out": 4028,
+      "resent_rows_dropped": 0
+    },
+    "cleaning_repairs": {
+      "rows_in": 104,
+      "exact_duplicates": 0,
+      "duplicate_repair_ids": 0,
+      "dropped_bad_key": 0,
+      "rows_out": 104
+    },
+    "checks": {
+      "rows": 4028,
+      "duplicate_share": 0.0079,
+      "missing_share": {
+        "max_engine_temp_c": 0.0271,
+        "min_oil_pressure_kpa": 0.0253,
+        "min_battery_v": 0.0251,
+        "min_tire_pressure_kpa": 0.0174,
+        "fuel_l_per_100km": 0.0333,
+        "km_today": 0.002,
+        "odometer_km": 0.0
+      },
+      "medians": {
+        "max_engine_temp_c": 96.2,
+        "min_oil_pressure_kpa": 252.0,
+        "min_battery_v": 12.25,
+        "min_tire_pressure_kpa": 228.0,
+        "odometer_km": 188625.55,
+        "km_today": 126.3,
+        "fuel_l_per_100km": 13.5,
+        "ambient_temp_c": 10.4
+      },
+      "unknown_vehicle_share": 0.0,
+      "out_of_month_share": 0.0,
+      "repairs_rows": 104,
+      "unplanned_repairs": 68
+    }
+  },
+  "monitoring": {
+    "drift_status": "ACT",
+    "drift_by_feature": {
+      "max_engine_temp_c": "ACT",
+      "min_oil_pressure_kpa": "OK",
+      "min_battery_v": "OK",
+      "min_tire_pressure_kpa": "OK",
+      "fuel_l_per_100km": "OK",
+      "active_fault_codes": "OK",
+      "km_today": "ACT",
+      "harsh_brake_count": "WARN",
+      "temp_over_ambient": "ACT",
+      "fault_codes_max_7d": "OK",
+      "days_since_service": "OK",
+      "km_since_service": "OK"
+    },
+    "drifted_features": [
+      "max_engine_temp_c",
+      "km_today",
+      "harsh_brake_count",
+      "temp_over_ambient"
+    ],
+    "weekly_psi": [
+      {
+        "week": "2025-11-03",
+        "max_engine_temp_c": 0.1616,
+        "min_oil_pressure_kpa": 0.0162,
+        "min_battery_v": 0.0119,
+        "min_tire_pressure_kpa": 0.0093,
+        "fuel_l_per_100km": 0.1124,
+        "active_fault_codes": 0.0022,
+        "km_today": 0.3411,
+        "harsh_brake_count": 0.2123,
+        "temp_over_ambient": 1.184,
+        "fault_codes_max_7d": 0.0058,
+        "days_since_service": 0.1086,
+        "km_since_service": 0.0974
+      },
+      {
+        "week": "2025-11-10",
+        "max_engine_temp_c": 0.1775,
+        "min_oil_pressure_kpa": 0.0327,
+        "min_battery_v": 0.0211,
+        "min_tire_pressure_kpa": 0.0204,
+        "fuel_l_per_100km": 0.0631,
+        "active_fault_codes": 0.0007,
+        "km_today": 0.2307,
+        "harsh_brake_count": 0.1293,
+        "temp_over_ambient": 1.6237,
+        "fault_codes_max_7d": 0.0218,
+        "days_since_service": 0.0816,
+        "km_since_service": 0.1216
+      },
+      {
+        "week": "2025-11-17",
+        "max_engine_temp_c": 0.2563,
+        "min_oil_pressure_kpa": 0.0335,
+        "min_battery_v": 0.0281,
+        "min_tire_pressure_kpa": 0.0111,
+        "fuel_l_per_100km": 0.0943,
+        "active_fault_codes": 0.0002,
+        "km_today": 0.2738,
+        "harsh_brake_count": 0.1894,
+        "temp_over_ambient": 2.2989,
+        "fault_codes_max_7d": 0.0079,
+        "days_since_service": 0.0397,
+        "km_since_service": 0.0997
+      },
+      {
+        "week": "2025-11-24",
+        "max_engine_temp_c": 0.3119,
+        "min_oil_pressure_kpa": 0.0461,
+        "min_battery_v": 0.0384,
+        "min_tire_pressure_kpa": 0.0127,
+        "fuel_l_per_100km": 0.1335,
+        "active_fault_codes": 0.0027,
+        "km_today": 0.3592,
+        "harsh_brake_count": 0.2219,
+        "temp_over_ambient": 2.6611,
+        "fault_codes_max_7d": 0.0137,
+        "days_since_service": 0.0411,
+        "km_since_service": 0.1511
+      }
+    ],
+    "prediction_psi": 0.0413,
+    "reference_window": [
+      "2025-04-17",
+      "2025-06-16"
+    ],
+    "eval_window": [
+      "2025-10-18",
+      "2025-11-16"
+    ],
+    "champion_on_new_labels": {
+      "auc": 0.7601602224543571,
+      "pr_auc": 0.39907455227661043,
+      "brier": 0.10665357420441642,
+      "precision_top10": 0.4801980198019802,
+      "recall_top10": 0.3316239316239316,
+      "positive_rate": 0.14458724666337122,
+      "n": 4046
+    },
+    "performance_status": "ACT"
+  },
+  "challenge": {
+    "model": "logreg",
+    "challenger_train_rows": 16872,
+    "challenger_train_window": [
+      "2025-06-19",
+      "2025-10-17"
+    ],
+    "compared_rows": 4046,
+    "champion": {
+      "auc": 0.7601602224543571,
+      "pr_auc": 0.39907455227661043,
+      "brier": 0.10665357420441642,
+      "precision_top10": 0.4801980198019802,
+      "recall_top10": 0.3316239316239316,
+      "positive_rate": 0.14458724666337122,
+      "n": 4046
+    },
+    "challenger": {
+      "auc": 0.7743668768228145,
+      "pr_auc": 0.41054139427198205,
+      "brier": 0.10526809980114245,
+      "precision_top10": 0.4900990099009901,
+      "recall_top10": 0.3384615384615385,
+      "positive_rate": 0.14458724666337122,
+      "n": 4046
+    },
+    "paired_brier_diff": {
+      "mean": -0.0013854744032739447,
+      "low": -0.0029455393018930315,
+      "high": 0.00017459049534514215
+    },
+    "auc_diff_bootstrap": {
+      "mean": 0.014143107167960935,
+      "low": 0.005761438948679071,
+      "high": 0.02274769636609772
+    },
+    "promote": false,
+    "reason": "AUC gain +0.0142 ok, but Brier difference interval upper +0.00017 is not below 0"
+  },
+  "decision": "RETRAIN -> KEEP CHAMPION",
+  "reason": "AUC gain +0.0142 ok, but Brier difference interval upper +0.00017 is not below 0",
+  "mlflow_run_id": "3fa132ddd253441298adbe55a6ac7034"
+}
