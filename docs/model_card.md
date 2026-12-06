@@ -4,7 +4,7 @@
 `planned = N`) dated 1–14 days after a given day. Registered in MLflow as
 `fleet-unplanned-repair`, alias `champion`. Version 1 (bootstrap): logistic regression on 36
 point-in-time features, trained on 23,558 labelled vehicle-days up to 2025-06-16.
-TODO(Tea): update the version and numbers if a later batch promoted a new champion.
+No later batch promoted a new champion (July–December 2025: every challenger failed Rule B), so version 1 is still the champion.
 
 | On the same holdout (May 17 – Jun 16, 2025, 4,138 rows) | AUC | PR-AUC | Brier | Precision @ top 10% | Recall @ top 10% |
 |---|---|---|---|---|---|
@@ -28,6 +28,9 @@ impossible values (set missing), odometer glitches (set missing, carried forward
 inconsistent text in `repair_type`/`planned` (normalised), a new `firmware_version` column in July
 (kept, not a feature). Full list: README section 5.
 
+**Performance after deployment** (newly labelled rows each month, `reports/batch_*.json`): AUC 0.814
+(Jul), 0.828 (Aug), 0.773 (Sep), 0.806 (Oct), **0.760 (Nov, peak-season shift)**, 0.830 (Dec).
+
 **Limits.** Ranks risk; does not say what will fail or exactly when. Misses about 58% of
 unplanned repairs if only the top 10% are serviced. Six months of training history covers one
 season change only; the July batch already shows a large seasonal shift in engine-minus-ambient
@@ -45,8 +48,7 @@ contain driver data.
 assigned to depots or vehicle types, a depot with high scores could be blamed on its drivers; the
 model must not be used that way. (2) Vehicle type, make and depot are features; groups with fewer
 vehicles (hybrids: 30 of 200) get less reliable scores, so some vehicles may be serviced too late.
-What we checked: per-group positive rates and AUC can be produced with
-`reports/batch_<month>.json` data; TODO(Tea, optional): add AUC by depot and by vehicle type.
+Not yet checked: AUC by depot and by vehicle type (a next step).
 
 **Threat model.** Summary below; full version in `docs/threat_model.md`.
 

@@ -16,29 +16,35 @@ Nothing here describes real vehicles or real people.
 | Model card | [`docs/model_card.md`](docs/model_card.md) |
 | Threat model | [`docs/threat_model.md`](docs/threat_model.md) |
 | Evidence files | [`reports/`](reports/) (every number below links to one) |
-| CI | green run: TODO(Tea) link · red run: TODO(Tea) link |
+| CI | [green run](https://github.com/acteavity/fleet-mlops/actions/runs/47611710205) · [red run](https://github.com/acteavity/fleet-mlops/actions/runs/47611896826) |
 
 ---
 
 ## 1. Run it from a fresh clone
 
-Tested on Ubuntu (WSL) with Python 3.11/3.12 (CI uses 3.11). Every command is run from the repo root.
+Tested on Ubuntu (WSL) with **Python 3.11** (CI uses 3.11 too). Every command is run from the repo root.
+The pins (numpy 1.26, MLflow 2.14) have no wheels for Python 3.13; if `python3 --version` shows 3.13,
+use the `uv` lines below, which download Python 3.11 for this project only.
 
 ```bash
 # 1. clone and enter
-git clone https://github.com/<your-user>/fleet-mlops.git
+git clone https://github.com/acteavity/fleet-mlops.git
 cd fleet-mlops
 
 # 2. pinned environment
-python3 -m venv .venv
+python3 -m venv .venv            # Python 3.11 or 3.12
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
+# if your python3 is 3.13, instead:
+#   curl -LsSf https://astral.sh/uv/install.sh | sh
+#   ~/.local/bin/uv venv --python 3.11 .venv && source .venv/bin/activate
+#   ~/.local/bin/uv pip install -r requirements.txt
 # optional, for the Prefect DAG view (the pipeline also runs without it):
 pip install -r requirements-orchestration.txt
 
 # 3. get the data (not committed; see section 2)
-python scripts/get_data.py --source ~/path/to/your/course-repo-clone
+python scripts/get_data.py --repo-url https://github.com/MLOps-class/mlops-course-material.git
 
 # 4. run the whole pipeline: history -> first champion -> every monthly batch
 python pipeline.py run-all
@@ -74,8 +80,8 @@ and `project/data/batches` (one telemetry and one repairs file per month, July�
 ```bash
 # from your local clone of the course repo (pull it first: git pull upstream main)
 python scripts/get_data.py --source ~/teaganle
-# or straight from a git URL
-python scripts/get_data.py --repo-url https://github.com/<owner>/<course-repo>.git
+# or straight from the course repo
+python scripts/get_data.py --repo-url https://github.com/MLOps-class/mlops-course-material.git
 ```
 
 ## 3. What is in the repo
@@ -141,7 +147,8 @@ Found by profiling the history and the July batch; each one is tested in `tests/
 | `planned` as yes/no/true/false/1/0 | Y/N |
 | New column `firmware_version` (July) | kept in clean data, not a feature (it did not exist before July) |
 | Missing sensor values left after cleaning | median imputation inside the model pipeline (fitted on training rows only) |
-| TODO(Tea): add one line per new problem found in Aug–Dec batches | |
+| September 2025 batch re-sends 27–31 August (636 rows identical to rows already stored) | rows dated before the batch month whose (vehicle, date) is already stored are dropped; unknown earlier rows still fail validation ([first run: FAILED](reports/decisions.md), fixed in commit `ab4c14a`) |
+| October 2025: engine temperature sent in °F as `max_engine_temp_f`; dates as `mm/dd/yyyy` | converted to °C by `UNIT_CONVERSIONS`; the date parser picks the format that puts the dates inside the batch month |
 
 Known renames/unit changes handled automatically are listed in `COLUMN_ALIASES` and
 `UNIT_CONVERSIONS` in `fleet/config.py`. Unknown changes stop the pipeline on purpose.
@@ -192,15 +199,22 @@ Rules are in [`DECISION_RULES.md`](DECISION_RULES.md), committed before the comp
 - `POST /predict_batch` takes up to 1,000 rows.
 - `service_soon` is `probability >= 0.30`.
 
-**Timing** (`python scripts/timing.py --rows 200`, [`reports/timing.json`](reports/timing.json)):
-TODO(Tea): fill in after running, e.g. "batch in process: X ms per row; API one by one: median
-Y ms, p95 Z ms, N rows/s; /predict_batch: W s for 200 rows". Reading: one HTTP call per row is
-dominated by network + feature lookup overhead; nightly scoring of the whole fleet should use
-batch scoring, the API is for one vehicle at a time.
+**Timing** (`python scripts/timing.py --rows 200`, 170 vehicles with complete readings on the last
+day, champion v1, laptop + WSL; [`reports/timing.json`](reports/timing.json)):
+
+| Way of scoring 170 vehicles | Total | Per vehicle |
+|---|---|---|
+| Batch, in process (`fleet.scoring.score_rows`) | 0.16 s | 0.95 ms |
+| API `/predict_batch`, one request | 0.23 s | 1.4 ms |
+| API `/predict`, one request per vehicle | 16.5 s | median 90 ms, p95 122 ms (10 rows/s) |
+
+Reading: one request per vehicle is about 100 times slower, because every call pays for HTTP,
+input validation and a lookup of that vehicle's history. Nightly scoring of the whole fleet should
+run as a batch; `/predict` is for one vehicle at a time (for example a mechanic checking a truck).
 
 ## 9. Tests and CI
 
-`pytest -q` runs 44 tests on synthetic data made by `tests/synth.py` (CI never needs the course
+`pytest -q` runs 45 tests on synthetic data made by `tests/synth.py` (CI never needs the course
 files):
 
 - **data** (`test_data.py`): id normalisation, sentinels, duplicates, date formats, personal
@@ -215,8 +229,9 @@ files):
   is idempotent, a renamed column stops it with exit code 2.
 
 GitHub Actions: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on every push and PR.
-- Green run: TODO(Tea) link
-- Red run: TODO(Tea) link (commit `<sha>` changed the label window to 15 days; `test_label_window_is_1_to_14_days_after` failed; reverted in `<sha>`)
+- Green run: <https://github.com/acteavity/fleet-mlops/actions/runs/47611710205> (commit `e02ae7f`, all tests pass)
+- Red run: <https://github.com/acteavity/fleet-mlops/actions/runs/47611896826> — commit `5db4ee7` changed the label window to 15 days; `test_label_window_is_1_to_14_days_after` failed; reverted in `054432d`.
+- A real red run also happened: the first push ([run](https://github.com/acteavity/fleet-mlops/actions/runs/47605558020)) failed because MLflow 2.14 needs `pkg_resources`; fixed by pinning `setuptools`, `SQLAlchemy` and `alembic` in `053c40d`.
 
 ## 10. Monitoring and drift
 
@@ -236,58 +251,74 @@ rate 9.3%. Repeated grouped CV (15 folds, same folds for all models):
 
 | Model | CV AUC mean | Paired gain vs baseline (95% CI) | Holdout AUC | Holdout PR-AUC | Brier | Precision @ top 10% | Recall @ top 10% |
 |---|---|---|---|---|---|---|---|
-| Baseline (3-feature logreg) | 0.679 | — | 0.700 | 0.219 | 0.087 | 0.254 | 0.273 |
-| Logistic regression | 0.758 | +0.079 (+0.063, +0.095), 15/15 folds | **0.816** | 0.401 | 0.070 | 0.395 | 0.424 |
-| Gradient boosting | 0.740 | +0.061 (+0.047, +0.076), 15/15 folds | 0.776 | 0.325 | 0.076 | 0.320 | 0.344 |
+| Baseline (3-feature logreg) | 0.676 | — | 0.700 | 0.219 | 0.087 | 0.254 | 0.273 |
+| Logistic regression | 0.759 | +0.083 (+0.071, +0.095), 15/15 folds | **0.816** | 0.401 | 0.070 | 0.395 | 0.424 |
+| Gradient boosting | 0.754 | +0.078 (+0.065, +0.091), 15/15 folds | 0.780 | 0.342 | 0.075 | 0.329 | 0.354 |
 
 Rule A picks **logistic regression** (both candidates qualify; it has the highest CV AUC). On the
 holdout, champion minus baseline: AUC +0.116 (paired bootstrap 95% CI +0.094 to +0.138), Brier
 −0.017 (−0.020 to −0.015). Registered as version 1, trained on all 23,558 labelled rows up to
-2025-06-16 ([`reports/champion.json`](reports/champion.json)). TODO(Tea): add the MLflow run id
-from `reports/bootstrap_selection.json`.
+2025-06-16 ([`reports/champion.json`](reports/champion.json)); MLflow run `bootstrap-selection`
+id `116e1a50eb544b379eaae5e230de6a25` (commit `b739e86`).
 
 **(2) Each batch: what the drift check found and what we decided** — full table in
 [`reports/decisions.md`](reports/decisions.md); details in `reports/batch_<month>.json`.
 
-| Month | Validation | Drift (features) | Champion AUC on new labels | Decision (rule) |
-|---|---|---|---|---|
-| Jul 2025 | passed; 18 duplicates, 17 duplicate keys (firmware), 48 sentinels | **ACT**: `temp_over_ambient` (weekly PSI 0.49–0.65); WARN: engine temp, days since service | 0.814 (ref 0.816) → OK | RETRAIN → **KEEP**: challenger +0.001 AUC < 0.01 (Rule B) |
-| Aug 2025 | TODO | TODO | TODO | TODO |
-| Sep 2025 | TODO | TODO | TODO | TODO |
-| Oct 2025 | TODO | TODO | TODO | TODO |
-| Nov 2025 | TODO | TODO | TODO | TODO |
-| Dec 2025 | TODO | TODO | TODO | TODO |
+| Month | Validation (cleaning) | Drift: features at ACT/WARN | Champion AUC on new labels (ref 0.816) | Challenger vs champion | Decision (rule) | MLflow run / commit |
+|---|---|---|---|---|---|---|
+| Jul | passed; 18 duplicates, 17 duplicate keys (firmware), 48 sentinels | ACT: engine temp, temp over ambient, days since service | 0.814 → OK | +0.001 AUC | RETRAIN → **KEEP** (gain < 0.01) | `888e68ca…` / `6be2adb` |
+| Aug | passed; 33 duplicates, 56 sentinels | ACT: temp over ambient, days since service | 0.828 → OK | +0.004 AUC | RETRAIN → **KEEP** (gain < 0.01) | `a411d400…` / `73f543e` |
+| Sep (1st run) | **FAILED**: 12.8% of dates outside September | – | – | – | **FIX DATA**, pipeline stopped (exit 2) | – / `08d99e7` |
+| Sep | passed after new rule; 636 re-sent August rows dropped | WARN: days and km since service | 0.773 → OK | not trained | **WAIT + INVESTIGATE** | `20e6af73…` / `540735b` |
+| Oct | passed; °F converted, `mm/dd/yyyy` parsed | ACT: engine temp, temp over ambient, days since service | 0.806 → OK | −0.002 AUC | RETRAIN → **KEEP** | `71ae21e4…` / `b49bf78` |
+| **Nov** | passed | **ACT: km today, engine temp, temp over ambient; WARN: harsh braking** | **0.760 → ACT** (drop 0.056 ≥ 0.05) | **+0.014 AUC** (95% CI +0.006 to +0.023), Brier diff CI −0.0029 to **+0.0002** | RETRAIN → **KEEP** (Brier rule not met) | `3fa132dd…` / `607ec30` |
+| Dec | passed | ACT: km today, harsh braking, engine temp, temp over ambient | 0.830 → OK | −0.001 AUC | RETRAIN → **KEEP** | `e9a42af8…` / `e02ae7f` |
 
-Reading of July: summer heat raises ambient temperature faster than engine temperature, so the
-engine-over-ambient gap moved a lot (seasonal covariate shift). The alert fired as designed, but
-the champion's AUC on the newly labelled rows did not fall, and a challenger trained on the most
-recent 120 days was not better, so the champion stayed. TODO(Tea): one or two sentences per later
-month, especially the month where the planted shift appears.
+Reading.
+- **Seasonal drift (Jul–Oct).** Ambient temperature rises then falls faster than engine
+  temperature, so the engine-over-ambient gap moves every month (weekly PSI up to 2.7). The alert
+  fires as designed, but the champion's AUC on newly labelled rows stays within 0.05 of its
+  reference and a challenger trained on the last 120 days is never 0.01 better, so the champion
+  stays. Lesson: a seasonal feature makes the drift alert noisy; performance on new labels is the
+  better trigger.
+- **The data problems.** September re-sent five days of August; validation stopped the pipeline
+  instead of training on duplicated days, we wrote one rule, added a test and reran. October changed
+  units and date format; the known-change rules handled it, and the unit-range checks would have
+  stopped it otherwise.
+- **The shift (November–December).** Peak season: median km per day 90 → 126, cargo load 40% → 60%,
+  harsh braking +45% ([`reports/batch_2025-11.json`](reports/batch_2025-11.json)). Drift on `km_today`
+  reached PSI 0.23–0.36 every week and the champion's AUC fell to 0.760, so both alerts fired.
+  The challenger was clearly better on AUC (+0.014, interval above 0) but its calibration was not
+  clearly better (Brier interval crosses 0 by 0.0002), so Rule B kept the champion. We report it as
+  the rule says, without changing the rule afterwards. In December the champion's AUC recovered to
+  0.830 on the new labels. If November-style drops came back, the next step would be a challenger
+  trained with more peak-season data or recalibrated, still judged by Rule B.
 
 **(3) What the system cannot do** — see section 13 and the model card.
 
 ## 12. Extra (bonus, individual): explainability
 
 `python scripts/explain.py` → [`reports/explainability.json`](reports/explainability.json),
-[`reports/explainability.png`](reports/explainability.png). Permutation importance (AUC drop
-when a feature is shuffled) for champion v1, on the last 30 labelled days (the champion trained
-on these, so values are optimistic):
+[`reports/explainability.png`](reports/explainability.png). Permutation importance (AUC drop when a
+feature is shuffled, 5 repeats) for champion v1 on the 25,828 labelled rows **after** its training
+cutoff (July–December), so the numbers are not inflated by training data:
 
 | Feature | AUC drop |
 |---|---|
-| 7-day mean oil pressure | 0.126 |
-| 7-day mean fuel use | 0.103 |
-| vehicle age | 0.024 |
-| vehicle type | 0.019 |
-| 7-day mean battery voltage | 0.015 |
-| oil-pressure trend (7 d − 28 d) | 0.011 |
+| 7-day mean oil pressure | 0.130 |
+| 7-day mean fuel use | 0.106 |
+| vehicle type | 0.022 |
+| 7-day mean battery voltage | 0.014 |
+| vehicle age | 0.013 |
+| fuel use today | 0.009 |
 
 Sanity check against domain sense: falling oil pressure, rising fuel use and weak batteries are
-classic warning signs before engine, cooling and electrical failures, and older vehicles break
-more often, so the top drivers make sense. The weights say lower oil pressure → more risk and
-higher fuel use → more risk, which is the expected direction. Box trucks get lower risk than vans
-and pickups in this synthetic data; we report it but do not explain it.
-TODO(Tea): rerun on the final champion and update this table.
+classic warning signs before engine, cooling and electrical failures, and older vehicles break more
+often, so the top drivers make sense. The standardised weights give the expected directions:
+lower oil pressure → more risk (−0.72), higher fuel use → more risk (+0.74). Box trucks get lower
+risk than vans and pickups in this synthetic data; we report it but do not explain it. None of the
+top features is a peak-season feature (km per day, cargo), which fits the November AUC drop: the
+model has no signal for the new driving pattern.
 
 ## 13. Limits (what this model cannot do)
 
@@ -303,7 +334,11 @@ TODO(Tea): rerun on the final champion and update this table.
 
 ## 14. AI disclosure
 
-TODO(Tea, write in your own words). Example: "I used Claude (Anthropic) to profile the data,
-draft the pipeline structure, the tests and the documentation, and to explain PSI and paired
-comparisons. I ran every step myself, checked the outputs, changed X and Y, and I can explain
-every file."
+I used Claude (Anthropic) as an assistant throughout this project. Claude profiled the course data
+to find the problems listed in section 5, drafted the code structure, the tests, the CI workflow
+and the first versions of this README, the model card and the threat model, and explained PSI,
+grouped cross-validation and paired comparisons to me. When a batch failed (September) or the
+environment broke (Python 3.13, MLflow needing `pkg_resources`), it diagnosed the cause and wrote
+the fix. I set up the repository and the environment, ran every pipeline step, test, API call and
+script on my own machine, committed the decision rules before running the October and November
+batches, checked the outputs against `reports/`, and made the decisions recorded in section 11.
