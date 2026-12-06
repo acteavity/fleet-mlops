@@ -54,6 +54,15 @@ def test_dates_in_other_formats_are_parsed():
     assert out.dt.strftime("%Y-%m-%d").tolist() == ["2025-04-03", "2025-04-15", "2025-04-30"]
 
 
+def test_resent_rows_from_last_month_are_dropped_but_unknown_ones_kept():
+    tel = pd.DataFrame({"vehicle_id": ["V001", "V001", "V002"],
+                        "date": pd.to_datetime(["2025-08-31", "2025-09-01", "2025-08-30"])})
+    stored = pd.MultiIndex.from_arrays([["V001"], pd.to_datetime(["2025-08-31"])])
+    out, n = clean.drop_resent_rows(tel, stored, "2025-09")
+    assert n == 1
+    assert out["date"].dt.strftime("%Y-%m-%d").tolist() == ["2025-09-01", "2025-08-30"]
+
+
 def test_repairs_planned_and_type_normalised():
     df = pd.DataFrame({"repair_id": ["R1", "R2", "R2"], "vehicle_id": ["v-1", "V002", "V002"],
                        "repair_date": ["2025-03-01"] * 3, "repair_type": [" BRAKES", "cooling", "cooling"],

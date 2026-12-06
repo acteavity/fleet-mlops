@@ -46,12 +46,13 @@ except ImportError:
 
 # ----------------------------------------------------------------- tasks
 @task
-def ingest_and_validate(month, folder, known_vehicles=None, vehicles_raw=None):
+def ingest_and_validate(month, folder, known_vehicles=None, vehicles_raw=None, stored_keys=None):
     """Read (with retries, see fleet/ingest.py), check schema, clean and validate one month.
     Raises DataValidationError on a bad batch: a bad batch is not retried, it is stopped."""
     tel_raw, rep_raw, notes = ingest.load_month(month, folder)
     schema = validate.check_raw_schema(tel_raw, rep_raw, vehicles_raw)
     tel, tstats = clean.clean_telemetry(tel_raw, month)
+    tel, tstats["resent_rows_dropped"] = clean.drop_resent_rows(tel, stored_keys, month)
     rep, rstats = clean.clean_repairs(rep_raw, month)
     checks = validate.check_clean_batch(tel, rep, tstats, known_vehicles, month)
     report = {"month": month, "status": "PASSED", "ingest_notes": notes, "schema": schema,
@@ -267,7 +268,8 @@ def process_batch(month, force=False):
     data, manifest = versioning.load_version()
     known = set(data["vehicles"]["vehicle_id"])
     try:
-        tel, rep, vreport = ingest_and_validate(month, BATCH_DIR, known)
+        stored_keys = pd.MultiIndex.from_frame(data["telemetry"][["vehicle_id", "date"]])
+        tel, rep, vreport = ingest_and_validate(month, BATCH_DIR, known, stored_keys=stored_keys)
     except validate.DataValidationError as err:
         _write(f"validation_{month}", {"month": month, "status": "FAILED", "problems": err.problems})
         _append_decision({"month": month, "data_version": state["current"], "validation": "FAILED",

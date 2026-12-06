@@ -78,6 +78,18 @@ def clean_telemetry(df, month=None):
     return df, stats
 
 
+def drop_resent_rows(tel, stored_keys, month):
+    """A batch may re-send days from the previous month that we already stored (September 2025
+    re-sent 27-31 August). Rows dated BEFORE the batch month whose (vehicle_id, date) is already
+    stored are dropped. Earlier-month rows we have never seen are kept, so validation still fails."""
+    if stored_keys is None or month is None or tel.empty:
+        return tel, 0
+    old = tel["date"].dt.strftime("%Y-%m") < month
+    seen = pd.MultiIndex.from_arrays([tel["vehicle_id"], tel["date"]]).isin(stored_keys)
+    drop = old & seen
+    return tel[~drop].reset_index(drop=True), int(drop.sum())
+
+
 def clean_repairs(df, month=None):
     stats = {"rows_in": int(len(df))}
     df = df.copy()
