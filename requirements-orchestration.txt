@@ -1,0 +1,3 @@
+# Optional: run pipeline.py as a Prefect flow (DAG view in the Prefect UI).
+# Install AFTER requirements.txt, in the same venv. Without it, pipeline.py runs as a plain script.
+prefect==3.0.3
