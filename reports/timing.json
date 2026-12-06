@@ -1,0 +1,11 @@
+{
+  "rows": 170,
+  "model_version": "1",
+  "batch_in_process_seconds": 0.162,
+  "batch_in_process_ms_per_row": 0.95,
+  "api_one_by_one_seconds": 16.516,
+  "api_one_by_one_median_ms": 89.88,
+  "api_one_by_one_p95_ms": 121.89,
+  "api_one_by_one_rows_per_second": 10.3,
+  "api_predict_batch_seconds": 0.233
+}

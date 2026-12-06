@@ -1,0 +1,205 @@
+{
+  "champion_version": "1",
+  "model": "logreg",
+  "rows": 25828,
+  "rows_used": "rows after the champion's training cutoff",
+  "permutation_importance": [
+    {
+      "feature": "oil_mean_7d",
+      "auc_drop_mean": 0.1299,
+      "auc_drop_std": 0.0044
+    },
+    {
+      "feature": "fuel_mean_7d",
+      "auc_drop_mean": 0.1059,
+      "auc_drop_std": 0.0012
+    },
+    {
+      "feature": "vehicle_type",
+      "auc_drop_mean": 0.0219,
+      "auc_drop_std": 0.0014
+    },
+    {
+      "feature": "battery_mean_7d",
+      "auc_drop_mean": 0.0139,
+      "auc_drop_std": 0.0011
+    },
+    {
+      "feature": "vehicle_age",
+      "auc_drop_mean": 0.0126,
+      "auc_drop_std": 0.0011
+    },
+    {
+      "feature": "fuel_l_per_100km",
+      "auc_drop_mean": 0.0091,
+      "auc_drop_std": 0.0004
+    },
+    {
+      "feature": "temp_trend",
+      "auc_drop_mean": 0.0082,
+      "auc_drop_std": 0.0005
+    },
+    {
+      "feature": "harsh_events_7d",
+      "auc_drop_mean": 0.0075,
+      "auc_drop_std": 0.0003
+    },
+    {
+      "feature": "oil_trend",
+      "auc_drop_mean": 0.0061,
+      "auc_drop_std": 0.001
+    },
+    {
+      "feature": "days_since_service",
+      "auc_drop_mean": 0.006,
+      "auc_drop_std": 0.0007
+    },
+    {
+      "feature": "fuel_type",
+      "auc_drop_mean": 0.0056,
+      "auc_drop_std": 0.0004
+    },
+    {
+      "feature": "ambient_temp_c",
+      "auc_drop_mean": 0.0046,
+      "auc_drop_std": 0.0003
+    },
+    {
+      "feature": "max_engine_temp_c",
+      "auc_drop_mean": 0.0041,
+      "auc_drop_std": 0.0003
+    },
+    {
+      "feature": "min_oil_pressure_kpa",
+      "auc_drop_mean": 0.0036,
+      "auc_drop_std": 0.0005
+    },
+    {
+      "feature": "temp_over_ambient",
+      "auc_drop_mean": 0.0029,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "make",
+      "auc_drop_mean": 0.0023,
+      "auc_drop_std": 0.0007
+    },
+    {
+      "feature": "temp_mean_7d",
+      "auc_drop_mean": 0.0023,
+      "auc_drop_std": 0.0003
+    },
+    {
+      "feature": "km_today",
+      "auc_drop_mean": 0.0023,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "unplanned_90d",
+      "auc_drop_mean": 0.0019,
+      "auc_drop_std": 0.0004
+    },
+    {
+      "feature": "min_battery_v",
+      "auc_drop_mean": 0.0017,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "avg_speed_kmh",
+      "auc_drop_mean": 0.0013,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "days_since_unplanned",
+      "auc_drop_mean": 0.0011,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "fault_codes_max_7d",
+      "auc_drop_mean": 0.0006,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "depot",
+      "auc_drop_mean": 0.0006,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "odometer_km",
+      "auc_drop_mean": 0.0005,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "active_fault_codes",
+      "auc_drop_mean": 0.0004,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "harsh_accel_count",
+      "auc_drop_mean": 0.0002,
+      "auc_drop_std": 0.0
+    },
+    {
+      "feature": "tire_mean_7d",
+      "auc_drop_mean": 0.0001,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "idle_min",
+      "auc_drop_mean": 0.0001,
+      "auc_drop_std": 0.0
+    },
+    {
+      "feature": "cargo_load_pct",
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0
+    },
+    {
+      "feature": "min_tire_pressure_kpa",
+      "auc_drop_mean": -0.0,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "km_7d",
+      "auc_drop_mean": -0.0001,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "engine_hours_today",
+      "auc_drop_mean": -0.0001,
+      "auc_drop_std": 0.0003
+    },
+    {
+      "feature": "harsh_brake_count",
+      "auc_drop_mean": -0.0003,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "battery_trend",
+      "auc_drop_mean": -0.0004,
+      "auc_drop_std": 0.0004
+    },
+    {
+      "feature": "km_since_service",
+      "auc_drop_mean": -0.0007,
+      "auc_drop_std": 0.0001
+    }
+  ],
+  "logreg_standardised_weights_top15": {
+    "cat__vehicle_type_box_truck": -0.978,
+    "num__fuel_mean_7d": 0.744,
+    "num__oil_mean_7d": -0.72,
+    "cat__fuel_type_gasoline": -0.614,
+    "cat__make_ford": 0.451,
+    "cat__make_freightliner": -0.431,
+    "cat__make_toyota": -0.403,
+    "cat__make_hino": -0.361,
+    "cat__fuel_type_diesel": -0.344,
+    "cat__depot_west": -0.302,
+    "num__days_since_service": -0.288,
+    "num__oil_trend": 0.282,
+    "num__vehicle_age": 0.273,
+    "cat__vehicle_type_van": 0.252,
+    "num__battery_mean_7d": -0.23
+  }
+}
