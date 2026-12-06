@@ -4,3 +4,4 @@
 | 2025-07 | v002 | PASSED | ACT ['max_engine_temp_c', 'temp_over_ambient', 'days_since_service'] | OK (AUC 0.814) | RETRAIN -> KEEP CHAMPION | AUC gain +0.0012 < 0.01 |
 | 2025-08 | v003 | PASSED | ACT ['temp_over_ambient', 'days_since_service'] | OK (AUC 0.828) | RETRAIN -> KEEP CHAMPION | AUC gain +0.0038 < 0.01 |
 | 2025-09 | v003 | FAILED | - | - | FIX DATA (pipeline stopped) | 12.8% of telemetry dates are outside 2025-09 (date format change?) |
+| 2025-09 | v004 | PASSED | WARN ['days_since_service', 'km_since_service'] | OK (AUC 0.773) | WAIT + INVESTIGATE | WARN on ['days_since_service', 'km_since_service'] |
