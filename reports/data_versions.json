@@ -1,5 +1,5 @@
 {
-  "current": "v002",
+  "current": "v003",
   "versions": [
     {
       "version": "v001",
@@ -51,6 +51,36 @@
         "repairs": {
           "rows": 626,
           "sha256": "603779edcb67da3049f18606984a4dc5a009c955084c6e19279cc66b310747f3"
+        },
+        "vehicles": {
+          "rows": 200,
+          "sha256": "80acc871e25d526f07ccd2b9adda3e734251eb3ed6f526c92b54ba8002b4185e"
+        }
+      }
+    },
+    {
+      "version": "v003",
+      "parent": "v002",
+      "months": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08"
+      ],
+      "note": "+2025-08",
+      "created_utc": "2026-12-06T04:59:02+00:00",
+      "files": {
+        "telemetry": {
+          "rows": 34221,
+          "sha256": "bd150c6a27eca89cbca9212a62b6e5ccdf385240e204b47812e4fa4d2d1db1a3"
+        },
+        "repairs": {
+          "rows": 714,
+          "sha256": "476dd530d9f0b2f10f929c45cb2a8eff72e6c58ce58ed11db9b46911b898cc5f"
         },
         "vehicles": {
           "rows": 200,
