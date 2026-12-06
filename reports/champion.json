@@ -1,0 +1,10 @@
+{
+  "registered_model_version": "1",
+  "model_name": "logreg",
+  "label_cutoff": "2025-06-16",
+  "data_version": "v001",
+  "reference_auc": 0.8158,
+  "reason": "highest mean CV AUC among candidates that beat the baseline by >= 0.02",
+  "train_window_days": "all",
+  "train_rows": 23558
+}
